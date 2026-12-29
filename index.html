@@ -263,7 +263,7 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
 
 
 /* Keep the final anchor reachable and align the sticky navigation on every screen. */
-#contact{min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);scroll-margin-top:100px}
+#contact{min-height:0;scroll-margin-top:100px}
 .live-badge{max-width:calc(100% - 26px);text-align:right;line-height:1.35}
 .live-dot{flex:none}
 @media(max-width:920px){
@@ -277,7 +277,7 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
     .nav-links a{display:block;padding:12px 13px;font-size:14px}
     .nav-links a[aria-current="location"]::after{left:auto;right:12px;bottom:50%;transform:translateY(50%);height:6px;width:6px}
     section{scroll-margin-top:82px}
-    #contact{min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);scroll-margin-top:82px}
+    #contact{min-height:0;scroll-margin-top:82px}
 }
 @media(max-width:760px){
     .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;max-width:420px}
@@ -361,6 +361,65 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
 }
 @media(prefers-reduced-motion:reduce) {
     .research-paper-stack {transition:none}
+}
+
+
+/* Contact and footer — compact, editorial layout without viewport-height filler. */
+#contact.contact-section {padding-top:40px;padding-bottom:32px}
+.contact-panel {
+    display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+    gap:clamp(26px,5vw,64px);align-items:center;
+    padding:clamp(25px,4vw,48px);border:1px solid #34433f;border-radius:24px;
+    background:radial-gradient(ellipse at 3% 0%,#9dc9b415,transparent 65%),linear-gradient(135deg,#151c22,#11171d 70%);
+    box-shadow:0 14px 38px #0003,inset 0 1px 0 #ffffff08;
+}
+.contact-intro {min-width:0}
+.contact-panel .contact-title {font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b7e0cd;margin-bottom:12px}
+.contact-lead {font-size:clamp(28px,3.5vw,46px);font-weight:720;letter-spacing:-.045em;line-height:1.12;color:#f1f4f2;margin-bottom:14px;max-width:420px}
+.contact-panel .contact-text {max-width:410px;line-height:1.75;font-size:15px;margin-bottom:24px;color:var(--muted)}
+.contact-email {display:flex;align-items:center;gap:12px;border:1px solid #33433e;max-width:100%;width:fit-content;min-width:0;background:#131c20;padding:12px 15px;border-radius:12px;transition:border-color .2s,background .2s}
+.contact-email:hover {border-color:#98cbb3;background:#192925}
+.contact-email-icon {width:38px;height:38px;flex:none;display:grid;place-items:center;font-size:19px;border-radius:9px;background:#a8e8d21a;color:#bce1ce}
+.contact-email-label {display:block;font-size:11px;font-weight:700;color:#a0b3ac;line-height:1.4}
+.contact-email-address {display:block;font-size:13px;line-height:1.6;font-weight:650;color:#e4f3ea;overflow-wrap:anywhere}
+.contact-email-arrow {font-size:18px;margin-left:5px;color:#bce1ce;flex:none}
+.contact-panel .contact-form {
+    background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px;min-width:0;
+}
+.contact-panel .form-group {min-width:0}
+.contact-panel .form-group label {display:block;font-size:12px;font-weight:650;color:#d9e2e0;margin-bottom:7px}
+.contact-panel .form-group input,.contact-panel .form-group textarea {
+    background:#0c1217;border:1px solid #34434b;padding:11px 13px;border-radius:9px;
+    font-size:14px;line-height:1.5;min-height:45px;display:block;
+}
+.contact-panel .form-group textarea {min-height:114px}
+.contact-panel .form-group input:focus,.contact-panel .form-group textarea:focus {border-color:#a5d1bb}
+.contact-panel .submit-btn {justify-self:end;min-height:45px;min-width:158px;margin-top:0}
+.site-footer {max-width:none;width:100%;margin:0;padding:0 24px;border:0;background:transparent}
+.footer-inner {max-width:calc(var(--max) - 48px);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;padding:20px 0 24px;border-top:1px solid #ffffff15}
+.footer-copyright {font-size:12px;color:#92a19f}
+.footer-links {display:flex;align-items:center;gap:21px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#c3d1cf}
+.footer-links a {transition:color .2s}
+.footer-links a:hover {color:#bcebd3}
+.footer-links .back-to-top {display:inline-flex;align-items:center;gap:7px;color:#b9e1cc}
+@media(max-width:800px) {
+    #contact.contact-section {padding-top:28px;padding-bottom:22px}
+    .contact-panel {grid-template-columns:minmax(0,1fr);gap:26px;padding:25px}
+    .contact-lead {font-size:clamp(29px,6vw,37px)}
+    .contact-panel .contact-text {margin-bottom:19px}
+    .contact-panel .contact-form {gap:13px}
+    .site-footer {padding:0 19px}
+    .footer-inner {max-width:none;padding:18px 0 22px}
+}
+@media(max-width:480px) {
+    .contact-panel {padding:22px 19px;gap:24px;border-radius:19px}
+    .contact-panel .contact-form {grid-template-columns:minmax(0,1fr);gap:13px}
+    .contact-panel .form-group:nth-child(3) {grid-column:auto}
+    .contact-panel .form-group input,.contact-panel .form-group textarea {font-size:16px}
+    .contact-panel .submit-btn {width:100%;justify-self:stretch}
+    .footer-inner {align-items:flex-start;flex-direction:column;gap:10px}
+    .footer-links {gap:17px}
 }
 
 </style>
@@ -629,26 +688,46 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
         </div>
     </section>
 <section id="contact" class="contact-section">
-        <h2 class="contact-title" data-en="Contact" data-tr="İletişim">Contact</h2>
-        <p class="contact-text" data-en="Let's connect and collaborate on innovative projects." data-tr="Yenilikçi projelerde bağlantı kuralım ve iş birliği yapalım.">Let's connect and collaborate on innovative projects.</p>
+    <div class="contact-panel">
+        <div class="contact-intro">
+            <h2 class="contact-title" data-en="Contact" data-tr="İletişim">Contact</h2>
+            <p class="contact-lead" data-en="Let's work together." data-tr="Birlikte çalışalım.">Let's work together.</p>
+            <p class="contact-text" data-en="For job opportunities, collaboration or new projects, feel free to get in touch." data-tr="İş fırsatları, iş birlikleri veya yeni projeler için benimle iletişime geçebilirsiniz.">For job opportunities, collaboration or new projects, feel free to get in touch.</p>
+            <a class="contact-email" href="mailto:erayacount@gmail.com">
+                <span class="contact-email-icon" aria-hidden="true">✉</span>
+                <span><span class="contact-email-label" data-en="Email me" data-tr="E-posta gönder">Email me</span><span class="contact-email-address">erayacount@gmail.com</span></span>
+                <span class="contact-email-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
         <form class="contact-form" method="POST" action="https://formspree.io/f/mzzkeaqz">
             <div class="form-group">
-                <input type="text" name="name" placeholder="Name" data-en-placeholder="Name" data-tr-placeholder="İsim" required>
+                <label for="contact-name" data-en="Name" data-tr="Ad Soyad">Name</label>
+                <input id="contact-name" type="text" name="name" autocomplete="name" placeholder="Your name" data-en-placeholder="Your name" data-tr-placeholder="Adınız Soyadınız" required>
             </div>
             <div class="form-group">
-                <input type="email" name="email" placeholder="Email" data-en-placeholder="Email" data-tr-placeholder="E-posta" required>
+                <label for="contact-email" data-en="Email" data-tr="E-posta">Email</label>
+                <input id="contact-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
             </div>
             <div class="form-group">
-                <textarea name="message" placeholder="Message" data-en-placeholder="Message" data-tr-placeholder="Mesaj" required></textarea>
+                <label for="contact-message" data-en="Message" data-tr="Mesaj">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me how I can help..." data-en-placeholder="Tell me how I can help..." data-tr-placeholder="Nasıl yardımcı olabilirim?" required></textarea>
             </div>
             <input type="hidden" name="_subject" value="Yeni İletişim Mesajı">
             <input type="hidden" name="_captcha" value="false">
             <button type="submit" class="submit-btn" data-en="Send Message" data-tr="Mesajı Gönder">Send Message</button>
         </form>
-    </section>
-    <footer>
-        <p>&copy; 2026 Eray Yüksek. <span data-en="All rights reserved." data-tr="Tüm hakları saklıdır.">All rights reserved.</span></p>
-    </footer>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-copyright">&copy; 2026 Eray Yüksek. <span data-en="All rights reserved." data-tr="Tüm hakları saklıdır.">All rights reserved.</span></p>
+        <div class="footer-links">
+            <a href="https://github.com/ErayYuksek" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/eray-y-6a671a322/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="#home" class="back-to-top"><span data-en="Back to top" data-tr="Yukarı dön">Back to top</span> <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
 
     <script>
         function toggleMenu() {
