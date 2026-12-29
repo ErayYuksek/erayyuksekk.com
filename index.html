@@ -48,7 +48,7 @@ nav {display:flex;align-items:center;gap:20px}
 .secondary-btn:hover,.social-btn:hover,.project-button:hover,.certificate-button:hover,.research-view-btn:hover{border-color:var(--accent);background:#1f302e;color:var(--accent);transform:translateY(-2px)}
 .hero-actions a{min-height:50px;padding:13px 19px;font-size:14px}
 .hero-portrait {position:relative;border:1px solid #34414c;border-radius:30px;background:linear-gradient(140deg,#1c2b32,#0e161b);padding:12px;box-shadow:0 28px 95px #0007;overflow:hidden}
-.profile-image {width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:20px}
+.profile-image {width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 59%;border-radius:20px}
 .hero-portrait::before {content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;box-shadow:inset 0 0 40px #a8e8d215}
 .technologies {max-width:var(--max);margin:auto;padding:0 24px 42px}
 .tech-strip {border-top:1px solid var(--line);padding-top:26px;display:flex;gap:25px;align-items:flex-start}
@@ -144,13 +144,39 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
 @media(max-width:380px){.header-content{padding:0 12px}.brand span{font-size:13px}.nav-links{top:65px}.lang-btn{padding:5px 7px}.hero h1{font-size:44px}.project-content{padding:17px}.hero-actions a{font-size:13px;padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
+
+/* Coordinated app-icon illustrations for the portfolio's original projects. */
+.project-stage--carbook{background:radial-gradient(circle at 50% 12%,#324a6c,#172538 78%)}
+.project-stage--blog{background:radial-gradient(circle at 50% 12%,#483a59,#241d32 78%)}
+.project-stage--commerce{background:radial-gradient(circle at 50% 12%,#325044,#172a24 78%)}
+.app-icon{width:145px;height:145px;border-radius:25px;position:relative;isolation:isolate;box-shadow:0 18px 36px #0007,inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0003;overflow:hidden;display:grid;place-items:center}
+.app-icon::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,#ffffff33,transparent 56%);z-index:-1}
+.app-icon--carbook{background:linear-gradient(145deg,#68b9ff,#2760ce 65%,#1b3994)}
+.car-roof{position:absolute;top:38%;left:26%;width:48%;height:28%;border:6px solid #f2f7ff;border-bottom:0;border-radius:17px 17px 0 0;transform:translateY(-8px);background:#253a7d40}
+.car-body{position:absolute;top:48%;left:21%;width:58%;height:28%;border-radius:13px 13px 11px 11px;background:#f2f7ff;box-shadow:0 5px 12px #14294b55}
+.car-body::before,.car-body::after{content:"";position:absolute;top:28%;width:24%;height:28%;border-radius:5px;background:#2968b9}
+.car-body::before{left:9%}.car-body::after{right:9%}
+.car-wheel{position:absolute;top:71%;width:13%;height:10%;border-radius:3px;background:#d9eaff}
+.car-wheel.left{left:24%}.car-wheel.right{right:24%}
+.app-icon--blog{background:linear-gradient(145deg,#a78bfa,#7854cf 67%,#533695)}
+.blog-page{position:absolute;left:26%;top:23%;width:47%;height:55%;border-radius:11px;background:#faf6ff;box-shadow:0 5px 12px #3b1e7455;padding:12% 8%;display:flex;flex-direction:column;gap:7px}
+.blog-page i{height:5px;background:#a184d8;border-radius:2px;width:100%;display:block}
+.blog-page i:nth-child(3){width:61%}
+.blog-pencil{position:absolute;width:13%;height:46%;top:39%;left:64%;border-radius:6px 6px 2px 2px;transform:rotate(37deg);background:linear-gradient(90deg,#e2dbff,#fff);box-shadow:0 0 0 2px #7752c7}
+.blog-pencil::after{content:"";position:absolute;bottom:-8px;left:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #ede5ff}
+.app-icon--commerce{background:linear-gradient(145deg,#60cfa2,#238c70 65%,#145f51)}
+.bag-handle{position:absolute;left:39%;top:24%;width:22%;height:28%;border:6px solid #e6fff2;border-radius:15px 15px 0 0}
+.bag-body{position:absolute;width:52%;height:45%;left:24%;top:41%;border-radius:7px 7px 13px 13px;background:#ecfff5;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px #0b3b3855}
+.bag-body i{font-style:normal;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#176b55;font-size:27px;font-weight:900;letter-spacing:-4px;margin-right:3px}
+@media(max-width:760px){.app-icon{width:132px;height:132px;border-radius:23px}.bag-body i{font-size:24px}}
+
 </style>
 </head>
 <body>
 <header><div class="header-content">
 <a href="#home" class="brand"><img src="img/logom.png" alt="" class="logo"><span>Eray Yüksek</span></a>
 <nav aria-label="Main navigation">
-<ul class="nav-links" id="navLinks"><li><a href="#home" onclick="closeMenu()" data-en="Home" data-tr="Ana Sayfa">Home</a></li><li><a href="#about" onclick="closeMenu()" data-en="About" data-tr="Hakkımda">About</a></li><li><a href="#projects" onclick="closeMenu()" data-en="Projects" data-tr="Projeler">Projects</a></li><li><a href="#education" onclick="closeMenu()" data-en="Education" data-tr="Eğitim">Education</a></li><li><a href="#certificates" onclick="closeMenu()" data-en="Certificates" data-tr="Sertifikalar">Certificates</a></li><li><a href="#research" onclick="closeMenu()" data-en="Research" data-tr="Araştırma">Research</a></li><li><a href="#contact" onclick="closeMenu()" data-en="Contact" data-tr="İletişim">Contact</a></li></ul>
+<ul class="nav-links" id="navLinks"><li><a href="#home" onclick="closeMenu()" data-en="Home" data-tr="Ana Sayfa">Home</a></li><li><a href="#about" onclick="closeMenu()" data-en="About" data-tr="Hakkımda">About</a></li><li><a href="#research" onclick="closeMenu()" data-en="Research" data-tr="Araştırma">Research</a></li><li><a href="#projects" onclick="closeMenu()" data-en="Projects" data-tr="Projeler">Projects</a></li><li><a href="#education" onclick="closeMenu()" data-en="Education" data-tr="Eğitim">Education</a></li><li><a href="#certificates" onclick="closeMenu()" data-en="Certificates" data-tr="Sertifikalar">Certificates</a></li><li><a href="#contact" onclick="closeMenu()" data-en="Contact" data-tr="İletişim">Contact</a></li></ul>
 <div class="lang-switch" role="group" aria-label="Language selector">
 <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
 <button type="button" class="lang-btn" data-lang="tr" onclick="setLanguage('tr')">TR</button>
@@ -164,7 +190,7 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
 <p class="hero-intro" data-en="I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences." data-tr="Güvenilir yazılımlar ve kullanıcı odaklı dijital ürünler geliştiriyor, mühendisliği gerçek ihtiyaçlarla buluşturuyorum.">I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences.</p>
 <div class="hero-actions"><a href="#projects" class="primary-btn" data-en="Explore my projects" data-tr="Projelerimi incele">Explore my projects</a><a href="files/Eray_Yuksek_CV.pdf" class="secondary-btn" target="_blank" rel="noopener noreferrer" data-en="View CV" data-tr="CV Görüntüle">View CV</a><a href="#contact" class="secondary-btn" data-en="Contact" data-tr="İletişim">Contact</a></div>
 </div>
-<div class="hero-portrait"><img src="img/me.png" alt="Eray Yüksek" class="profile-image" width="460" height="460"></div>
+<div class="hero-portrait"><img src="img/eray-sunset.webp" alt="Eray Yüksek" class="profile-image" width="1536" height="2048"></div>
 </section>
 <div class="technologies"><div class="tech-strip"><h2 data-en="Technologies" data-tr="Teknolojiler">Technologies</h2><div class="skills"><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" width="18" height="18" loading="lazy">C#</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt="" width="18" height="18" loading="lazy">.NET</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React Native</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="18" height="18" loading="lazy">PostgreSQL</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="18" height="18" loading="lazy">Docker</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="" width="18" height="18" loading="lazy">Redis</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rabbitmq/rabbitmq-original.svg" alt="" width="18" height="18" loading="lazy">RabbitMQ</span><span class="skill-tag">AWS</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" width="18" height="18" loading="lazy">Spring Boot</span><span class="skill-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="18" height="18" loading="lazy">Git</span></div></div></div>
 <section id="about" class="about"><div class="about-grid"><div class="about-card">
@@ -177,6 +203,33 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
 <div class="language-row"><span data-en="English" data-tr="İngilizce">English</span><span class="language-level">B1–B2</span></div>
 <div class="language-row"><span data-en="German" data-tr="Almanca">German</span><span class="language-level">A1–A2</span></div>
 </div></div></section>
+<section id="research" class="research-section">
+        <h2 class="research-title">🔬 <span data-en="Research" data-tr="Araştırma">Research</span></h2>
+        <div class="research-card">
+            <div class="research-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M14 2v6h6" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M8 13h8M8 17h8M8 9h3" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="research-info">
+                <h3 data-en="The Impact of AI on Code Generation Speed in Software Development" data-tr="Yapay Zekanın Yazılım Geliştirmede Kod Üretim Hızına Etkisi">The Impact of AI on Code Generation Speed in Software Development</h3>
+                <p class="research-meta" data-en="Ufuk University · Management Information Systems · 2026" data-tr="Ufuk Üniversitesi · Yönetim Bilişim Sistemleri · 2026">Ufuk University · Management Information Systems · 2026</p>
+                <p data-en="An academic study examining the effects of AI-powered tools on code generation speed, efficiency and reliability in the software development process, using a literature review methodology." data-tr="Yapay zeka destekli araçların yazılım geliştirme sürecindeki kod üretim hızı, verimlilik ve güvenilirlik üzerindeki etkilerini literatür taraması yöntemiyle inceleyen akademik bir çalışma.">An academic study examining the effects of AI-powered tools on code generation speed, efficiency and reliability in the software development process, using a literature review methodology.</p>
+            </div>
+            <div class="research-actions">
+                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" download class="research-download-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span data-en="Download PDF" data-tr="PDF İndir">Download PDF</span>
+                </a>
+                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" target="_blank" class="research-view-btn" data-en="View" data-tr="Görüntüle">View</a>
+            </div>
+        </div>
+    </section>
 <section id="projects" class="projects-section">
         <h2 class="section-title" data-en="My Projects" data-tr="Projelerim">My Projects</h2>
         <div class="projects-grid">
@@ -244,9 +297,7 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <img src="img/carbook.png" alt="CarBook Project">
-                </div>
+                <div class="project-image project-stage--carbook"><div class="app-icon app-icon--carbook" role="img" aria-label="CarBook app icon"><span class="car-roof"></span><span class="car-body"></span><span class="car-wheel left"></span><span class="car-wheel right"></span></div></div>
                 <div class="project-content">
                     <h3>CarBook Project</h3>
                     <p data-en="A comprehensive car booking system using ASP.Net Core 8.0. Implements Onion Architecture with 6 layers, CQRS pattern with MediatR, and secure JWT authentication. Features include real-time updates with SignalR, data validation, and advanced reporting with SQL Pivot Tables." data-tr="ASP.Net Core 8.0 kullanılarak geliştirilmiş kapsamlı bir araç rezervasyon sistemi. 6 katmanlı Onion Mimarisi, MediatR ile CQRS deseni ve güvenli JWT kimlik doğrulama uygulanmıştır. SignalR ile gerçek zamanlı güncellemeler, veri doğrulama ve SQL Pivot Tabloları ile gelişmiş raporlama özellikleri bulunur.">A comprehensive car booking system using ASP.Net Core 8.0. Implements Onion Architecture with 6 layers, CQRS pattern with MediatR, and secure JWT authentication. Features include real-time updates with SignalR, data validation, and advanced reporting with SQL Pivot Tables.</p>
@@ -255,9 +306,7 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <img src="img/blog.png" alt="Blog Project">
-                </div>
+                <div class="project-image project-stage--blog"><div class="app-icon app-icon--blog" role="img" aria-label="Blog app icon"><span class="blog-page"><i></i><i></i><i></i></span><span class="blog-pencil"></span></div></div>
                 <div class="project-content">
                     <h3>Blog Project</h3>
                     <p data-en="A dynamic blog platform built with ASP.Net Core 5.0. Features include user authentication, multi-role system (user, author, admin), comment management, and category organization. Built with Entity Framework Core, SQL Server, and Bootstrap." data-tr="ASP.Net Core 5.0 ile geliştirilmiş dinamik bir blog platformu. Kullanıcı kimlik doğrulama, çok rollü sistem (kullanıcı, yazar, yönetici), yorum yönetimi ve kategori düzenleme özellikleri içerir. Entity Framework Core, SQL Server ve Bootstrap ile oluşturulmuştur.">A dynamic blog platform built with ASP.Net Core 5.0. Features include user authentication, multi-role system (user, author, admin), comment management, and category organization. Built with Entity Framework Core, SQL Server, and Bootstrap.</p>
@@ -266,9 +315,7 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
             </div>
 
             <div class="project-card">
-                <div class="project-image">
-                    <img src="img/api.png" alt="ETicaretAPI">
-                </div>
+                <div class="project-image project-stage--commerce"><div class="app-icon app-icon--commerce" role="img" aria-label="E-commerce API app icon"><span class="bag-handle"></span><span class="bag-body"><i>&lt;/&gt;</i></span></div></div>
                 <div class="project-content">
                     <h3>ETicaretAPI</h3>
                     <p data-en="A robust e-commerce backend API built with ASP.NET Core. Features include product management, shopping cart functionality, payment integration, and order processing. Secured with JWT authentication and includes comprehensive validation." data-tr="ASP.NET Core ile geliştirilmiş sağlam bir e-ticaret backend API'si. Ürün yönetimi, sepet işlevselliği, ödeme entegrasyonu ve sipariş işleme özellikleri içerir. JWT kimlik doğrulama ile güvence altına alınmış olup kapsamlı doğrulama içerir.">A robust e-commerce backend API built with ASP.NET Core. Features include product management, shopping cart functionality, payment integration, and order processing. Secured with JWT authentication and includes comprehensive validation.</p>
@@ -381,33 +428,6 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
         <br>
         <div class="certificates-actions">
             <a href="https://www.linkedin.com/in/eray-y-6a671a322/details/certifications/" target="_blank" class="certificate-button" data-en="View Certificates" data-tr="Sertifikaları Görüntüle">View Certificates</a>
-        </div>
-    </section>
-<section id="research" class="research-section">
-        <h2 class="research-title">🔬 <span data-en="Research" data-tr="Araştırma">Research</span></h2>
-        <div class="research-card">
-            <div class="research-icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M14 2v6h6" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M8 13h8M8 17h8M8 9h3" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="research-info">
-                <h3 data-en="The Impact of AI on Code Generation Speed in Software Development" data-tr="Yapay Zekanın Yazılım Geliştirmede Kod Üretim Hızına Etkisi">The Impact of AI on Code Generation Speed in Software Development</h3>
-                <p class="research-meta" data-en="Ufuk University · Management Information Systems · 2026" data-tr="Ufuk Üniversitesi · Yönetim Bilişim Sistemleri · 2026">Ufuk University · Management Information Systems · 2026</p>
-                <p data-en="An academic study examining the effects of AI-powered tools on code generation speed, efficiency and reliability in the software development process, using a literature review methodology." data-tr="Yapay zeka destekli araçların yazılım geliştirme sürecindeki kod üretim hızı, verimlilik ve güvenilirlik üzerindeki etkilerini literatür taraması yöntemiyle inceleyen akademik bir çalışma.">An academic study examining the effects of AI-powered tools on code generation speed, efficiency and reliability in the software development process, using a literature review methodology.</p>
-            </div>
-            <div class="research-actions">
-                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" download class="research-download-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span data-en="Download PDF" data-tr="PDF İndir">Download PDF</span>
-                </a>
-                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" target="_blank" class="research-view-btn" data-en="View" data-tr="Görüntüle">View</a>
-            </div>
         </div>
     </section>
 <section id="contact" class="contact-section">
