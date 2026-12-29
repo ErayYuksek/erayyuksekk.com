@@ -119,10 +119,10 @@ nav {display:flex;align-items:center;gap:20px}
 .submit-btn{justify-self:start;grid-column:1/-1;min-width:145px}
 .submit-btn:disabled{opacity:.55;cursor:wait}
 footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;padding:25px 24px 35px;color:var(--soft);font-size:13px}
-.cv-float-btn{position:fixed;z-index:10;bottom:24px;right:24px;display:flex;gap:8px;align-items:center;justify-content:center;border-radius:13px;box-shadow:0 10px 28px #0008;background:var(--accent);color:var(--accent-dark);font-size:13px;font-weight:750;padding:12px 15px;border:1px solid #bdeee0}
-.cv-float-btn svg{width:18px;height:18px}
-.cv-float-btn:hover{background:#d1f7e9}
-.notification {position:fixed;left:50%;bottom:80px;max-width:calc(100% - 40px);width:max-content;z-index:40;transform:translate(-50%,15px);opacity:0;background:#1e3e33;color:#e5fff3;border:1px solid #4d9079;padding:12px 20px;border-radius:11px;box-shadow:0 10px 40px #0006;transition:opacity .2s,transform .2s}
+
+
+
+.notification {position:fixed;left:50%;bottom:24px;max-width:calc(100% - 40px);width:max-content;z-index:40;transform:translate(-50%,15px);opacity:0;background:#1e3e33;color:#e5fff3;border:1px solid #4d9079;padding:12px 20px;border-radius:11px;box-shadow:0 10px 40px #0006;transition:opacity .2s,transform .2s}
 .notification.show{transform:translate(-50%,0);opacity:1}
 @media(max-width:1050px){
     .brand span{display:none}.nav-links{gap:16px}nav{gap:15px}
@@ -139,7 +139,7 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
     .project-image{height:205px}.project-content{padding:20px}.project-card:nth-child(-n+3) .project-image img{width:132px;height:132px}.project-card:nth-child(2) .project-image img{width:159px;height:159px}
     .research-card{grid-template-columns:1fr;gap:15px;padding:20px}.research-actions{grid-column:1}.education-card{padding:20px}.certificate-card{padding:20px}
     .contact-form{grid-template-columns:1fr;padding:18px}.contact-form .form-group:nth-child(3){grid-column:auto}.contact-section{padding-bottom:45px}
-    .cv-float-btn{right:13px;bottom:max(13px,env(safe-area-inset-bottom));padding:10px 12px;font-size:12px}footer{padding-bottom:78px}
+    footer{padding-bottom:30px}
 }
 @media(max-width:380px){.header-content{padding:0 12px}.brand span{font-size:13px}.nav-links{top:65px}.lang-btn{padding:5px 7px}.hero h1{font-size:44px}.project-content{padding:17px}.hero-actions a{font-size:13px;padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -169,6 +169,97 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
 .bag-body{position:absolute;width:52%;height:45%;left:24%;top:41%;border-radius:7px 7px 13px 13px;background:#ecfff5;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px #0b3b3855}
 .bag-body i{font-style:normal;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#176b55;font-size:27px;font-weight:900;letter-spacing:-4px;margin-right:3px}
 @media(max-width:760px){.app-icon{width:132px;height:132px;border-radius:23px}.bag-body i{font-size:24px}}
+
+
+/* Refined portfolio surface system */
+:root{
+    --bg:#090c10;--panel:#10151b;--panel-soft:#151c22;--line:#273039;
+    --text:#f2f4f3;--muted:#aab7c1;--soft:#84929e;--accent:#c2ead7;--accent-dark:#132a22;
+    --radius:24px;
+}
+body{
+    background:radial-gradient(ellipse 850px 620px at 79% 1%,#142a273e,transparent 78%),
+               radial-gradient(ellipse 780px 580px at 8% 5%,#1a2c3a45,transparent 84%),var(--bg);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+::selection{background:#c2ead7;color:#10251d}
+header{background:#0a0e12d9;border-color:#ffffff12;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.header-content{min-height:80px}
+.brand{font-weight:700;letter-spacing:-.035em}
+.logo{border-radius:10px;box-shadow:0 3px 16px #0005}
+.nav-links a{position:relative;letter-spacing:-.01em;color:#aab7c1;transition:color .2s ease}
+.nav-links a:hover,.nav-links a[aria-current="location"]{color:var(--accent)}
+.nav-links a[aria-current="location"]::after{content:"";position:absolute;width:15px;height:2px;bottom:-9px;left:50%;transform:translateX(-50%);background:var(--accent);border-radius:2px;box-shadow:0 0 9px #b5f1d85a}
+.lang-switch{border-color:#344039;border-radius:9px;background:#11191a}
+.lang-btn{border-radius:6px;padding:6px 9px}
+.lang-btn.active{background:#d2ece0;box-shadow:0 2px 6px #0003;color:#1b322a}
+.hero{grid-template-columns:minmax(0,1fr) 350px;gap:78px;padding-top:91px;padding-bottom:54px}
+.hero h1{font-size:clamp(52px,6.8vw,92px);font-weight:740;letter-spacing:-.065em;line-height:1.015;margin-bottom:16px;color:#f5f7f5}
+.hero-subtitle{font-size:clamp(23px,3vw,32px);font-weight:560;letter-spacing:-.035em;margin-bottom:21px;color:var(--accent)}
+.hero-intro{max-width:580px;font-size:17px;line-height:1.8;color:#a6b4be;margin-bottom:30px}
+.hero-portrait{padding:6px;border-radius:27px;border-color:#45544f;background:linear-gradient(150deg,#4a625c70,#121d1b 55%,#172126);box-shadow:0 30px 70px #0007,0 0 58px #a8edcf0b}
+.profile-image{border-radius:21px}
+.hero-portrait::before{border-radius:27px;box-shadow:inset 0 0 22px #c3ead815}
+.primary-btn,.submit-btn,.research-download-btn{
+    background:linear-gradient(145deg,#def4e9,#b6e3cd);border:1px solid #d5f2e3;
+    color:#112820;box-shadow:0 4px 17px #b1e8cf15,inset 0 1px 0 #ffffff72
+}
+.primary-btn:hover,.submit-btn:hover,.research-download-btn:hover{background:#e7f7ef;color:#142b22;box-shadow:0 7px 24px #bcebd327}
+.secondary-btn,.social-btn,.project-button,.certificate-button,.research-view-btn{background:#151d24;border-color:#35414a;color:#e3eae9;box-shadow:inset 0 1px 0 #ffffff06}
+.secondary-btn:hover,.social-btn:hover,.project-button:hover,.certificate-button:hover,.research-view-btn:hover{border-color:#87b7a2;background:#1a2826;color:#d8f3e5}
+.primary-btn,.secondary-btn,.social-btn,.project-button,.certificate-button,.research-download-btn,.research-view-btn,.submit-btn{border-radius:10px;letter-spacing:-.012em}
+.tech-strip{padding:19px 22px;border:1px solid #ffffff12;border-radius:17px;align-items:center;background:linear-gradient(110deg,#171f25a6,#11161b91);box-shadow:0 10px 27px #0002}
+.tech-strip h2{color:#c5d0d5;padding:0;font-size:13px;font-weight:660;flex-basis:105px}
+.skill-tag,.skill-badge,.tech-tag{background:#182129;border-color:#ffffff12;color:#cfdae0;border-radius:7px}
+.skills{gap:8px}
+.skill-tag{font-size:12px;padding:8px 10px}
+.section-title,.education-title,.certificates-title,.research-title,.contact-title{font-weight:700;letter-spacing:-.045em;color:#eff2ef;margin-bottom:27px}
+.about-card,.language-card,.research-card,.education-card,.certificate-card,.contact-form{
+    background:linear-gradient(145deg,#17202868,#10151b 72%);border-color:#ffffff16;
+    box-shadow:0 12px 30px #0002,inset 0 1px 0 #ffffff04
+}
+.about-card,.language-card{padding:29px 30px}
+.about-card .section-title,.language-card h2{font-weight:680;font-size:21px}
+.language-level{background:#c2ead719;border-color:#c2ead72b;color:#ccebdc;border-radius:6px}
+.research-card{border-left:2px solid #99c8b2;padding:27px 29px}
+.research-icon{background:linear-gradient(145deg,#e1f3e8,#bce3cf);box-shadow:0 4px 18px #bce3cf13}
+.projects-grid{gap:24px}
+.project-card{
+    border-color:#ffffff19;border-radius:23px;background:linear-gradient(155deg,#182027,#10151b 73%);
+    box-shadow:0 12px 35px #0003,inset 0 1px 0 #ffffff04
+}
+.project-card:hover{transform:translateY(-3px);border-color:#a6d8c140;box-shadow:0 22px 48px #0005}
+.project-image{border-bottom-color:#ffffff1a;isolation:isolate}
+.project-image::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#ffffff0a,transparent 42%,#00000013);pointer-events:none;z-index:-1}
+.project-content{padding:26px 27px 27px;gap:14px}
+.project-content h3{font-size:25px;font-weight:680;letter-spacing:-.045em}
+.project-content p{color:#b0bcc5;font-size:14px;line-height:1.77}
+.project-tags{gap:7px}
+.tech-tag{font-size:11px;color:#c4d2d9}
+.live-badge{border-radius:7px;letter-spacing:.01em;box-shadow:0 2px 9px #0002}
+.education-card,.certificate-card,.research-card,.contact-form{border-radius:19px}
+.form-group input,.form-group textarea{background:#0b1116;border-color:#303d43}
+.form-group input:focus,.form-group textarea:focus{border-color:#a5d1bb}
+footer{border-top-color:#ffffff14;color:#8b9ba6}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1fr) 290px;gap:38px;padding-top:69px;padding-bottom:44px}}
+@media(max-width:760px){
+    .header-content{min-height:65px}
+    .nav-links a[aria-current="location"]::after{left:auto;right:12px;bottom:50%;transform:translateY(50%);height:6px;width:6px}
+    .hero{grid-template-columns:1fr;gap:28px;padding-top:39px;padding-bottom:31px}
+    .hero h1{font-size:clamp(44px,11vw,70px)}
+    .hero-subtitle{font-size:23px;margin-bottom:15px}
+    .hero-intro{font-size:16px;margin-bottom:23px}
+    .hero-portrait{border-radius:24px}
+    .profile-image{border-radius:18px}
+    .tech-strip{padding:17px;display:block}
+    .tech-strip h2{margin-bottom:14px}
+    .skill-tag{padding:7px 9px}
+    .section-title,.education-title,.certificates-title,.research-title,.contact-title{margin-bottom:19px}
+    .about-card,.language-card,.research-card{padding:20px}
+    .project-content{padding:21px;gap:12px}
+    .project-content h3{font-size:23px}
+    .projects-grid{gap:16px}
+}
 
 </style>
 </head>
@@ -452,15 +543,6 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
         <p>&copy; 2026 Eray Yüksek. <span data-en="All rights reserved." data-tr="Tüm hakları saklıdır.">All rights reserved.</span></p>
     </footer>
 
-    <!-- CV Görüntüle: doğrudan yeni sekmede PDF'i açar -->
-    <a href="files/Eray_Yuksek_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-float-btn">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 5c-5 0-8.5 4.5-9.5 7 1 2.5 4.5 7 9.5 7s8.5-4.5 9.5-7c-1-2.5-4.5-7-9.5-7z" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="12" cy="12" r="3" stroke="#000" stroke-width="1.8"/>
-        </svg>
-        <span data-en="View CV" data-tr="CV Görüntüle">View CV</span>
-    </a>
-
     <script>
         function toggleMenu() {
             const navLinks = document.getElementById('navLinks');
@@ -658,6 +740,37 @@ footer {border-top:1px solid var(--line);max-width:var(--max);margin:auto;paddin
             if (!navigator.onLine) {
                 show(t('offline'), true);
             }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+            const entries = links.map(link => ({ link, section: document.getElementById(link.hash.slice(1)) })).filter(entry => entry.section);
+            let queued = false;
+            function updateActiveSection() {
+                const offset = (document.querySelector('header')?.offsetHeight || 80) + 125;
+                let active = entries[0];
+                for (const entry of entries) {
+                    if (entry.section.getBoundingClientRect().top <= offset) active = entry;
+                }
+                entries.forEach(entry => {
+                    if (entry === active) entry.link.setAttribute('aria-current', 'location');
+                    else entry.link.removeAttribute('aria-current');
+                });
+                queued = false;
+            }
+            function scheduleUpdate() {
+                if (!queued) {
+                    queued = true;
+                    requestAnimationFrame(updateActiveSection);
+                }
+            }
+            window.addEventListener('scroll', scheduleUpdate, { passive: true });
+            window.addEventListener('resize', scheduleUpdate);
+            window.addEventListener('hashchange', scheduleUpdate);
+            window.addEventListener('load', scheduleUpdate);
+            updateActiveSection();
         })();
     </script>
 </body>
