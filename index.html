@@ -422,6 +422,27 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
     .footer-links {gap:17px}
 }
 
+
+/* Single CV action in the hero. */
+.hero .hero-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0;width:auto;max-width:none}
+.hero-actions .hero-cv-button {
+    display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;min-width:180px;min-height:53px;
+    padding:14px 18px;border:1px solid #ddf4e7;border-radius:12px;
+    color:#142b22;background:linear-gradient(135deg,#e0f4e8 0%,#b9e4cf 100%);
+    font-size:14px;font-weight:750;letter-spacing:-.013em;box-shadow:0 6px 24px #bcebd321,inset 0 1px 0 #ffffff8c;
+    transition:transform .2s,box-shadow .2s,background .2s;
+}
+.hero-actions .hero-cv-button:hover {transform:translateY(-2px);background:#e9f8f0;box-shadow:0 9px 27px #bcebd333}
+.cv-document-icon {flex:none}
+.cv-open-arrow {flex:none;margin-left:auto;font-size:19px;line-height:1}
+@media(max-width:480px) {
+    .hero-actions .hero-cv-button {min-height:51px;min-width:176px;max-width:100%;padding:13px 16px}
+}
+@media(prefers-reduced-motion:reduce) {
+    .hero-actions .hero-cv-button {transition:none}
+    .hero-actions .hero-cv-button:hover {transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -440,7 +461,13 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
 <h1>Eray Yüksek</h1>
 <div class="hero-subtitle" data-en="Software Developer" data-tr="Yazılım Geliştirici">Software Developer</div>
 <p class="hero-intro" data-en="I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences." data-tr="Güvenilir yazılımlar ve kullanıcı odaklı dijital ürünler geliştiriyor, mühendisliği gerçek ihtiyaçlarla buluşturuyorum.">I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences.</p>
-<div class="hero-actions"><a href="#projects" class="primary-btn" data-en="Explore my projects" data-tr="Projelerimi incele">Explore my projects</a><a href="files/Eray_Yuksek_CV_EN.pdf" data-href-en="files/Eray_Yuksek_CV_EN.pdf" data-href-tr="files/Eray_Yuksek_CV.pdf" class="secondary-btn" target="_blank" rel="noopener noreferrer" data-en="View CV" data-tr="CV Görüntüle">View CV</a><a href="#contact" class="secondary-btn" data-en="Contact" data-tr="İletişim">Contact</a></div>
+<div class="hero-actions">
+    <a href="files/Eray_Yuksek_CV_EN.pdf" data-href-en="files/Eray_Yuksek_CV_EN.pdf" data-href-tr="files/Eray_Yuksek_CV.pdf" class="primary-btn hero-cv-button" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" class="cv-document-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-en="View CV" data-tr="CV Görüntüle">View CV</span>
+        <span class="cv-open-arrow" aria-hidden="true">↗</span>
+    </a>
+</div>
 </div>
 <div class="hero-portrait"><img src="img/eray-sunset.webp" alt="Eray Yüksek" class="profile-image" width="1536" height="2048"></div>
 </section>
