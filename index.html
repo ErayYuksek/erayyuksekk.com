@@ -300,6 +300,69 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
     .hero-actions a{font-size:13px}
 }
 
+
+/* Research feature — authentic paper preview, editorial typography. */
+.research-card.research-feature {
+    position:relative;isolation:isolate;overflow:hidden;display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);
+    gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(29px,4.8vw,62px);
+    border:1px solid #30463f;border-radius:24px;
+    background:radial-gradient(ellipse at 88% 16%,rgba(143,202,173,.15),transparent 53%),linear-gradient(135deg,#10171c 0%,#141d23 55%,#101715 100%);
+    box-shadow:0 18px 50px #0003,inset 0 1px 0 #ffffff0c;
+}
+.research-copy {min-width:0;position:relative;z-index:1}
+.research-feature .research-info h3 {
+    font-size:clamp(24px,2.85vw,39px);font-weight:710;line-height:1.22;
+    letter-spacing:-.04em;max-width:660px;overflow-wrap:normal;
+}
+.research-feature .research-info .research-meta {
+    margin-top:16px;color:#bce1ce;font-size:13px;font-weight:600;line-height:1.65;
+}
+.research-feature .research-info p:not(.research-meta) {
+    max-width:600px;color:#afbbc4;font-size:15px;line-height:1.8;margin-top:16px;
+}
+.research-feature .research-actions {margin-top:28px;justify-content:flex-start;gap:10px}
+.research-feature .research-actions a {min-height:47px}
+.research-preview {
+    align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:min(100%,280px);min-width:0;position:relative;padding:12px 12px 0;gap:20px;
+}
+.research-paper-stack {
+    position:relative;width:100%;max-width:235px;aspect-ratio:637/900;
+    transform:rotate(-3deg);transition:transform .35s ease;isolation:isolate;
+}
+.research-paper-stack:before,.research-paper-stack:after {
+    content:"";position:absolute;inset:0;border-radius:5px;z-index:-1;
+    background:#c9dad0;border:1px solid #a3b2a8;transform:rotate(5deg) translate(8px,3px);
+    box-shadow:0 12px 24px #0005;
+}
+.research-paper-stack:after {background:#e1e7e2;transform:rotate(2deg) translate(4px,2px);z-index:-1}
+.research-paper-stack img {width:100%;height:100%;object-fit:contain;border-radius:5px;box-shadow:0 16px 35px #0006;position:relative}
+.research-preview:hover .research-paper-stack,.research-preview:focus-visible .research-paper-stack {transform:rotate(0deg) translateY(-4px)}
+.research-preview-caption {
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    font-size:12px;line-height:1.3;color:#c5d1cd;white-space:normal;border-top:1px solid #b2d6c02b;padding:13px 0 0;
+}
+.research-pdf-mark {font-size:10px;font-weight:750;letter-spacing:.07em;border:1px solid #597b6c;border-radius:5px;color:#c7e6d7;padding:4px 7px}
+.research-preview-arrow {margin-left:auto;color:#bce1ce;font-size:19px;line-height:1}
+@media(max-width:800px) {
+    .research-card.research-feature {grid-template-columns:minmax(0,1fr);gap:30px;padding:27px}
+    .research-feature .research-info h3 {font-size:clamp(25px,5.9vw,34px)}
+    .research-feature .research-actions {margin-top:22px}
+    .research-preview {max-width:247px;padding-top:5px}
+    .research-paper-stack {max-width:192px}
+}
+@media(max-width:420px) {
+    .research-card.research-feature {padding:23px 19px;border-radius:20px;gap:25px}
+    .research-feature .research-info .research-meta {font-size:12px}
+    .research-feature .research-info p:not(.research-meta) {font-size:14px}
+    .research-feature .research-actions {display:grid;grid-template-columns:1fr;gap:9px}
+    .research-preview-caption {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+    .research-paper-stack {transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -318,7 +381,7 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
 <h1>Eray Yüksek</h1>
 <div class="hero-subtitle" data-en="Software Developer" data-tr="Yazılım Geliştirici">Software Developer</div>
 <p class="hero-intro" data-en="I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences." data-tr="Güvenilir yazılımlar ve kullanıcı odaklı dijital ürünler geliştiriyor, mühendisliği gerçek ihtiyaçlarla buluşturuyorum.">I build reliable software and meaningful digital products, connecting sound engineering with practical user experiences.</p>
-<div class="hero-actions"><a href="#projects" class="primary-btn" data-en="Explore my projects" data-tr="Projelerimi incele">Explore my projects</a><a href="files/Eray_Yuksek_CV.pdf" class="secondary-btn" target="_blank" rel="noopener noreferrer" data-en="View CV" data-tr="CV Görüntüle">View CV</a><a href="#contact" class="secondary-btn" data-en="Contact" data-tr="İletişim">Contact</a></div>
+<div class="hero-actions"><a href="#projects" class="primary-btn" data-en="Explore my projects" data-tr="Projelerimi incele">Explore my projects</a><a href="files/Eray_Yuksek_CV_EN.pdf" data-href-en="files/Eray_Yuksek_CV_EN.pdf" data-href-tr="files/Eray_Yuksek_CV.pdf" class="secondary-btn" target="_blank" rel="noopener noreferrer" data-en="View CV" data-tr="CV Görüntüle">View CV</a><a href="#contact" class="secondary-btn" data-en="Contact" data-tr="İletişim">Contact</a></div>
 </div>
 <div class="hero-portrait"><img src="img/eray-sunset.webp" alt="Eray Yüksek" class="profile-image" width="1536" height="2048"></div>
 </section>
@@ -334,15 +397,9 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
 <div class="language-row"><span data-en="German" data-tr="Almanca">German</span><span class="language-level">A1–A2</span></div>
 </div></div></section>
 <section id="research" class="research-section">
-        <h2 class="research-title">🔬 <span data-en="Research" data-tr="Araştırma">Research</span></h2>
-        <div class="research-card">
-            <div class="research-icon">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M14 2v6h6" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M8 13h8M8 17h8M8 9h3" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-            </div>
+    <h2 class="research-title" data-en="Research" data-tr="Araştırma">Research</h2>
+    <article class="research-card research-feature">
+        <div class="research-copy">
             <div class="research-info">
                 <h3 data-en="The Impact of AI on Code Generation Speed in Software Development" data-tr="Yapay Zekanın Yazılım Geliştirmede Kod Üretim Hızına Etkisi">The Impact of AI on Code Generation Speed in Software Development</h3>
                 <p class="research-meta" data-en="Ufuk University · Management Information Systems · 2026" data-tr="Ufuk Üniversitesi · Yönetim Bilişim Sistemleri · 2026">Ufuk University · Management Information Systems · 2026</p>
@@ -356,10 +413,21 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
                     </svg>
                     <span data-en="Download PDF" data-tr="PDF İndir">Download PDF</span>
                 </a>
-                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" target="_blank" class="research-view-btn" data-en="View" data-tr="Görüntüle">View</a>
+                <a href="files/yapay-zeka-kod-uretim-makalesi.pdf" target="_blank" rel="noopener noreferrer" class="research-view-btn" data-en="Read the paper" data-tr="Araştırmayı oku">Read the paper</a>
             </div>
         </div>
-    </section>
+        <a class="research-preview" href="files/yapay-zeka-kod-uretim-makalesi.pdf" target="_blank" rel="noopener noreferrer">
+            <div class="research-paper-stack">
+                <img src="img/research-paper-preview.png" alt="Ufuk University research paper cover — Eray Yüksek, 2026" width="637" height="900" loading="lazy" decoding="async">
+            </div>
+            <div class="research-preview-caption">
+                <span class="research-pdf-mark">PDF</span>
+                <span data-en="17 pages · Turkish" data-tr="17 sayfa · Türkçe">17 pages · Turkish</span>
+                <span class="research-preview-arrow" aria-hidden="true">↗</span>
+            </div>
+        </a>
+    </article>
+</section>
 <section id="projects" class="projects-section">
         <h2 class="section-title" data-en="My Projects" data-tr="Projelerim">My Projects</h2>
         <div class="projects-grid">
@@ -624,6 +692,11 @@ footer{border-top-color:#ffffff14;color:#8b9ba6}
             document.querySelectorAll('[data-en]').forEach(function (el) {
                 var text = el.getAttribute('data-' + lang);
                 if (text !== null) el.textContent = text;
+            });
+
+            document.querySelectorAll('[data-href-en][data-href-tr]').forEach(function (el) {
+                var href = el.getAttribute('data-href-' + lang);
+                if (href) el.setAttribute('href', href);
             });
 
             document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
